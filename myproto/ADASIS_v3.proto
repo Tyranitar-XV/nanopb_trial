@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+import "nanopb.proto";
+
+message positionmsg {
+  uint32 path_id = 1;
+  repeated position positions = 2;
+}
+
+message position {
+  uint32 position_offset = 1;
+  repeated Waypoint waypoints = 2;
+  string segment_id = 3;
+}
+
+message Waypoint {
+  double lat = 1;
+  double lon = 2;
+}
